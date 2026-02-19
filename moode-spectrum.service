@@ -1,0 +1,35 @@
+[Unit]
+Description=Moode Spectrum Display Service
+Documentation=https://github.com/your-repo/moode-spectrum-display
+After=sound.target network.target moode.service
+PartOf=moode.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/moode-spectrum-display/moode_spectrum_service.py
+WorkingDirectory=/opt/moode-spectrum-display
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=moode-spectrum
+
+# User configuration - adjust based on your setup
+# Typically runs as 'moode' user or 'root' for display access
+User=moode
+Group=audio
+
+# Restart policy
+Restart=always
+RestartSec=5
+StartLimitInterval=60
+StartLimitBurst=3
+
+# Environment
+Environment="DISPLAY=:0"
+Environment="XAUTHORITY=/home/moode/.Xauthority"
+
+# Permissions
+# Needed for display and audio access
+SupplementaryGroups=video audio
+
+[Install]
+WantedBy=multi-user.target

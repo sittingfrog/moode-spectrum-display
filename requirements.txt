@@ -1,0 +1,20 @@
+# Moode Spectrum Display Service Requirements
+
+# No external Python dependencies required for core functionality.
+# The service uses only stdlib modules:
+#   - subprocess (process management)
+#   - logging (logging)
+#   - signal (graceful shutdown)
+#   - time (timing)
+#   - pathlib (filesystem)
+
+# System packages required (install via apt):
+# - python3 (obviously)
+# - alsa-utils (aplay, fuser for activity detection)
+# - xscreensaver or xset (display power management)
+# - X11 display server (for spectrum output)
+
+# Optional (for development/debugging):
+# pytest
+# black
+# pylint
